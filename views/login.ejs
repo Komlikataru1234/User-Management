@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <%- include('cdn.ejs')%>
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .card-container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 28px 25px;
+      border-radius: 16px;
+      box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease-in-out;
+    }
+    .card-container:hover {
+      transform: translateY(-3px);
+    }
+    .card-container h2 {
+      text-align: center;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .form-label {
+      font-weight: 500;
+      color: #444;
+    }
+    .form-control {
+      border-radius: 10px;
+      padding: 11px;
+      border: 1px solid #ddd;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #56ccf2;
+      box-shadow: 0 0 8px rgba(86, 204, 242, 0.4);
+    }
+    .btn-custom {
+      background: linear-gradient(135deg, #56ccf2, #2f80ed);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 11px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .btn-custom:hover {
+      background: linear-gradient(135deg, #2f80ed, #1c5edb);
+      transform: scale(1.02);
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+    p a {
+      color: #2f80ed;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    p a:hover {
+      color: #1c5edb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <h2>Login</h2>
+    <form action="/login" method="POST">
+     
+      <div class="mb-3">
+        <label for="userEmail" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="userEmail" name="userEmail" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="userPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="userPassword" name="userPassword" placeholder="Enter your password" required>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-custom">Login</button>
+      </div>
+
+      
+      <p class="text-center mt-3 mb-0">Don’t have an account? <a href="/signup">Sign up</a></p>
+    </form>
+  </div>
+
+</body>
+</html>
